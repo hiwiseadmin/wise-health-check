@@ -1,9 +1,17 @@
 {
     "name": "wiseadmin/wise-health-check",
-    "description": "环境与健康检测包",
+    "description": "WiseAdmin 环境与健康检测包 — 服务器环境诊断、PHP 扩展检查、目录权限验证与系统状态实时监控",
+    "homepage": "https://github.com/hiwiseadmin/wise-health-check",
     "type": "library",
     "license": "MIT",
-    "keywords": ["wiseadmin", "thinkphp", "health", "health-check", "environment", "monitoring"],
+    "keywords": [
+        "wiseadmin",
+        "thinkphp",
+        "health",
+        "health-check",
+        "environment",
+        "monitoring"
+    ],
     "authors": [
         {
             "name": "WiseAdmin Team",
@@ -31,6 +39,8 @@
             "wise\\health\\test\\": "tests/"
         }
     },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
     "extra": {
         "think": {
             "services": [
@@ -41,6 +51,17 @@
             }
         }
     },
-    "minimum-stability": "stable",
-    "prefer-stable": true
+    "archive": {
+        "exclude": [
+            "/tests",
+            "/docs",
+            "/.github",
+            "/phpunit.xml",
+            "/.gitattributes",
+            "/.gitignore",
+            "/*.md",
+            "!/README.md",
+            "/qa/"
+        ]
+    }
 }
