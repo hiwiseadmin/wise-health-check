@@ -1,0 +1,113 @@
+{extend name="__WISE_VIEW__/base" /}
+
+{block name="title"}安全体检{/block}
+
+{block name="css"}
+<link rel="stylesheet" href="/statics/plugins/wise-health-check/css/security-audit.css">
+{/block}
+
+{block name="content"}
+<div class="app-main container-fluid pt-3" id="security-audit-app">
+    <!-- 页面头部 -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div class="d-flex align-items-center gap-3">
+            <span class="audit-brand"><i class="bi bi-shield-check"></i></span>
+            <div>
+                <h5 class="mb-0">安全体检</h5>
+                <div class="text-muted small">聚合后台安全配置项，发现问题点击“修复建议”查看处理指引</div>
+            </div>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="security-audit-rescan" title="重新执行全部检查">
+            <i class="bi bi-arrow-clockwise me-1"></i>重新检测
+        </button>
+    </div>
+
+    <!-- 部分检查异常提示 -->
+    {notempty name="securityError"}
+    <div class="alert alert-warning small py-2">体检执行中部分检查项发生异常：{$securityError}</div>
+    {/notempty}
+
+    <!-- 汇总统计 -->
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-3">
+            <div class="audit-summary audit-summary-danger">
+                <div class="audit-summary-value">{$securitySummary.danger}</div>
+                <div class="audit-summary-label">高优先级 · 需尽快处理</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="audit-summary audit-summary-warning">
+                <div class="audit-summary-value">{$securitySummary.warning}</div>
+                <div class="audit-summary-label">安全建议 · 建议处理</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="audit-summary audit-summary-ok">
+                <div class="audit-summary-value">{$securitySummary.ok}</div>
+                <div class="audit-summary-label">已通过检查项</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="audit-summary audit-summary-total">
+                <div class="audit-summary-value">{$securitySummary.total}</div>
+                <div class="audit-summary-label">检查项总数</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 检查项明细 -->
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <h6 class="mb-0 text-secondary small text-uppercase">检查项明细</h6>
+        <span class="text-muted small">检测于 {$securitySummary.checked_at}</span>
+    </div>
+    {notempty name="securityItems"}
+    {volist name="securityItems" id="item"}
+    <div class="card audit-item mb-2">
+        <div class="card-body py-2 px-3 d-flex align-items-start gap-3">
+            <span class="audit-status audit-status-{$item.level}">
+                <i class="bi {eq name='item.status' value='ok'}bi-check-lg{else/}bi-exclamation-lg{/eq}"></i>
+            </span>
+            <div class="audit-item-body">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="fw-semibold">{$item.title}</span>
+                    {eq name="item.status" value="ok"}
+                    <span class="badge text-bg-success">已通过</span>
+                    {else/}
+                    <span class="badge {eq name='item.level' value='danger'}text-bg-danger{else/}text-bg-warning{/eq}">待处理</span>
+                    {/eq}
+                </div>
+                <div class="text-muted small mt-1">{$item.desc}</div>
+                {notempty name="item.fix"}
+                <div class="mt-1">
+                    <button type="button" class="btn btn-link btn-sm p-0 audit-fix-toggle" data-audit-toggle="{$item.code}" aria-expanded="false">
+                        <i class="bi bi-chevron-right"></i><span class="ms-1">查看修复建议</span>
+                    </button>
+                </div>
+                {/notempty}
+            </div>
+        </div>
+        {notempty name="item.fix"}
+        <div class="audit-fix" id="audit-fix-{$item.code}">
+            <div class="px-4 py-3">
+                <div class="audit-fix-title"><i class="bi bi-lightbulb me-1"></i>处理方式</div>
+                <ol class="mb-0">
+                    {volist name="item.fix" id="step"}
+                    <li>{$step}</li>
+                    {/volist}
+                </ol>
+            </div>
+        </div>
+        {/notempty}
+    </div>
+    {/volist}
+    {/notempty}
+
+    {empty name="securityItems"}
+    <div class="card audit-item mb-2">
+        <div class="card-body py-3 px-3 text-center text-muted small">
+            <i class="bi bi-emoji-frown me-1"></i>暂无检查结果，请刷新页面重试。
+        </div>
+    </div>
+    {/empty}
+</div>
+{/block}
