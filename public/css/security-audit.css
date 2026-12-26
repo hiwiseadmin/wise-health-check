@@ -1,0 +1,133 @@
+/**
+ * security-audit.css — 后台安全体检页样式
+ *
+ * 颜色消费主题语义令牌（--ws-*，由 theme.css 随 data-bs-theme 注入），
+ * 缺失时回退到 Bootstrap 语义色，保证明暗主题下均可读。
+ */
+
+/* ===== 页面头部 ===== */
+.audit-brand {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--ws-on-brand, #fff);
+    background: var(--ws-success, #198754);
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== 汇总统计卡 ===== */
+.audit-summary {
+    background: var(--ws-bg-surface, var(--bs-body-bg));
+    border: 1px solid var(--ws-border-default, var(--bs-border-color));
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.audit-summary-value {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.audit-summary-danger .audit-summary-value  { color: var(--ws-danger, #dc3545); }
+.audit-summary-warning .audit-summary-value { color: var(--ws-warning, #b8860b); }
+.audit-summary-ok .audit-summary-value      { color: var(--ws-success, #198754); }
+.audit-summary-total .audit-summary-value   { color: var(--ws-fg-default, var(--bs-body-color)); }
+
+.audit-summary-label {
+    font-size: 12px;
+    color: var(--ws-fg-muted, var(--bs-secondary-color));
+}
+
+/* ===== 检查项卡片 ===== */
+.audit-item {
+    border: 1px solid var(--ws-border-default, var(--bs-border-color));
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.audit-item-body {
+    min-width: 0;
+    flex: 1;
+}
+
+/* 状态图标 */
+.audit-status {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.audit-status-success { background: var(--ws-success, #198754); }
+.audit-status-warning { background: var(--ws-warning, #f0ad4e); color: rgba(0, 0, 0, 0.72); }
+.audit-status-danger  { background: var(--ws-danger, #dc3545); }
+
+/* 修复建议展开区 */
+.audit-fix {
+    display: none;
+    border-top: 1px dashed var(--ws-border-default, var(--bs-border-color));
+    background: var(--ws-bg-hover, rgba(127, 127, 127, 0.06));
+}
+
+.audit-fix.show {
+    display: block;
+}
+
+.audit-fix ol {
+    padding-left: 1.25rem;
+}
+
+.audit-fix li {
+    font-size: 12px;
+    color: var(--ws-fg-muted, var(--bs-secondary-color));
+    line-height: 1.7;
+    list-style: none;
+    margin-left: -1rem;
+}
+
+.audit-fix-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ws-brand, #0d6efd);
+    margin-bottom: 4px;
+}
+
+.audit-fix-toggle i {
+    transition: transform 0.2s;
+}
+
+.audit-fix-toggle[aria-expanded="true"] i {
+    transform: rotate(90deg);
+}
+
+/* 重新检测 loading */
+.audit-spin {
+    display: inline-block;
+    animation: audit-rotate 0.8s linear infinite;
+}
+
+@keyframes audit-rotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@media (max-width: 576px) {
+    .audit-summary-value {
+        font-size: 20px;
+    }
+}
